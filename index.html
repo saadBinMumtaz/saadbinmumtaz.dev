@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saad · Full stop</title>
+<meta name="claude:search" content="Portfolio of Muhammad Saad Bin Mumtaz, a full stack developer. Scrolling dives through the full stop at the end of each headline into the next chapter.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.65 Manrope,sans-serif;background:#111}
+#run{height:900vh}
+#view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.world{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--fg)}
+.in{width:100%;max-width:680px;will-change:transform}
+h1,h2{font:400 clamp(2.9rem,11vw,6.5rem)/1 Fraunces,Georgia,serif;letter-spacing:-.02em;margin-bottom:28px}
+.stop{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--next);margin-left:.06em}
+p{max-width:54ch;margin-bottom:12px}
+a{color:inherit;font-weight:600}
+b{color:var(--hi)}
+.ch{display:inline-block;will-change:transform}
+.ghost{position:absolute;bottom:4%;left:0;white-space:nowrap;font:400 34vh/1 Fraunces,Georgia,serif;color:transparent;-webkit-text-stroke:1.5px var(--hi);opacity:.22;pointer-events:none}
+.world{overflow:hidden}
+.in{position:relative}
+.ring{position:absolute;border-radius:50%;border:solid;pointer-events:none;translate:-50% -50%;z-index:3;display:none}
+#hint{mix-blend-mode:difference;position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;color:#8a857c;font-size:.85rem;pointer-events:none}
+@media(max-height:700px){body{font-size:14px}h1,h2{font-size:2.7rem;margin-bottom:16px}}
+@media(prefers-reduced-motion:reduce){#run{height:auto}#view{position:static;height:auto}.world{position:static;min-height:80vh;clip-path:none!important;visibility:visible!important}#hint{display:none}}
+</style></head><body>
+<main id="run"><div id="view">
+<section class="world"><div class="in"><h1>Muhammad<br>Saad<span class="stop"></span></h1><p>Full stack developer in Lahore. I build products from the first screen to the deployed server.</p></div></section>
+<section class="world"><div class="in"><h2>About me<span class="stop"></span></h2><p>I study computer science at UET Lahore, with a 3.67 CGPA, and I learn best by building things people can use.</p><p>I’ve worked in a three-person engineering team, shipped my own products and had code merged into open source.</p></div></section>
+<section class="world"><div class="in"><h2>My craft<span class="stop"></span></h2><p><b>Interface.</b> React, Next.js, TypeScript, Tailwind CSS</p><p><b>Backend.</b> Node.js, Express, REST APIs, JWT</p><p><b>Data.</b> MongoDB, PostgreSQL, MySQL</p><p><b>Delivery.</b> Vercel, Railway, Postman, Git</p><p><b>Also.</b> Python, C, C++, C#, data structures, networks</p></div></section>
+<section class="world"><div class="in"><h2>Rozgar Sathi<span class="stop"></span></h2><p>Voice mock interviews, resume tailoring and job search in one app. I designed and built it solo for the Alibaba Cloud AI Hackathon 2026.</p><p><a href="https://rozgar-sathi-xi.vercel.app" target="_blank" rel="noopener">Visit Rozgar Sathi</a></p></div></section>
+<section class="world"><div class="in"><h2>Awaaz AI<span class="stop"></span></h2><p>Citizens speak a complaint in Urdu, Punjabi or English. It gets categorised, summarised and answered in their language.</p><p>React, Vite, GPT-4o-mini and the Web Speech API, built for a SOFTEC hackathon.</p></div></section>
+<section class="world"><div class="in"><h2>Experience<span class="stop"></span></h2><p><b>Backend Engineer (contract), Ustadex.</b> Aug to Nov 2026. PostgreSQL and Next.js APIs, KPI formula logic, testing and dashboard improvements.</p><p><b>Backend Developer Intern, Spikolabs.</b> REST APIs with Node.js, Express and MongoDB.</p></div></section>
+<section class="world"><div class="in"><h2>Open source<span class="stop"></span></h2><p>Five merged pull requests in five repositories.</p><p><b>OrbitOS.</b> Cut 4–6 duplicate auth requests to 1.</p><p><b>floe.</b> Made a blocked send audible to screen readers.</p><p><b>env-saaf.</b> Added opt-in grouped schemas.</p></div></section>
+<section class="world"><div class="in"><h2>Let’s talk<span class="stop"></span></h2><p>Open to internships, part-time, project-based and remote work.</p><p><a href="mailto:saadbm369@gmail.com">saadbm369@gmail.com</a></p><p><a href="https://github.com/saadBinMumtaz" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/muhammad-saad-bin-mumtaz-1386b239b/" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://rozgar-wrapped.netlify.app/" target="_blank" rel="noopener">The Rozgar Times</a></p></div></section>
+</div></main>
+<div id="hint">Scroll to go deeper</div>
+<script>
+const run=document.getElementById("run"),view=document.getElementById("view"),W=[...document.querySelectorAll(".world")],n=W.length;
+// background, text, highlight
+const P=[["#000000","#ffffff","#fca311"],["#e5e5e5","#000000","#14213d"],["#14213d","#ffffff","#fca311"],["#fca311","#000000","#14213d"],["#ffffff","#14213d","#000000"],["#000000","#e5e5e5","#fca311"],["#14213d","#e5e5e5","#fca311"]];
+const col=i=>P[i%P.length];
+const G=["SAAD","ABOUT","CRAFT","SATHI","AWAAZ","WORK","MERGED","HELLO"];
+const letters=W.map((w,i)=>{const h=w.querySelector("h1,h2");[...h.childNodes].forEach(node=>{if(node.nodeType!==3)return;const fr=document.createDocumentFragment();node.textContent.split(/(\s+)/).forEach(word=>{if(!word.trim()){fr.append(word);return}const s=document.createElement("span");s.style.whiteSpace="nowrap";[...word].forEach(c=>{const l=document.createElement("span");l.className="ch";l.textContent=c;s.append(l)});fr.append(s)});node.replaceWith(fr)});const g=document.createElement("div");g.className="ghost";g.textContent=G[i];g.setAttribute("aria-hidden","true");w.prepend(g);return [...w.querySelectorAll(".ch")]});
+const rings=[0,1,2].map(()=>{const d=document.createElement("div");d.className="ring";view.append(d);return d});
+const inner=w=>w.querySelector(".in");
+// spread letters: amount 0 is settled, 1 is fully scattered
+const scatter=(i,a)=>letters[i].forEach((l,j)=>{const s=Math.sin(j*7.3+i),c=Math.cos(j*4.1+i);l.style.transform=`translate(${s*a*180}px,${c*a*220}px) rotate(${s*a*200}deg)`});
+W.forEach((w,i)=>{w.style.setProperty("--bg",col(i)[0]);w.style.setProperty("--fg",col(i)[1]);w.style.setProperty("--hi",col(i)[2]);w.style.setProperty("--next",i<n-1?col(i+1)[0]:col(2)[0])});
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let z=0;
+const want=()=>Math.max(0,Math.min(1,-run.getBoundingClientRect().top/(run.offsetHeight-innerHeight)))*(n-1);
+function draw(){
+const k=Math.min(Math.floor(z),n-2),f=z-k;
+// hold each chapter still for a while, then dive
+const t=Math.max(0,Math.min(1,(f-.35)/.65)),e=t*t*t;
+W.forEach((w,i)=>{w.style.visibility=i===k||i===k+1?"visible":"hidden";w.style.clipPath="none";inner(w).style.transform="none";w.querySelector(".ghost").style.transform=`translateX(${(i-z)*60}vw)`});
+const a=W[k],b=W[k+1],inA=inner(a),dot=a.querySelector(".stop");
+const v=view.getBoundingClientRect(),r=dot.getBoundingClientRect(),o=inA.getBoundingClientRect();
+const x=r.left+r.width/2-v.left,y=r.top+r.height/2-v.top;
+inA.style.transformOrigin=`${r.left+r.width/2-o.left}px ${r.top+r.height/2-o.top}px`;
+const scale=1+e*14;inA.style.transform=`scale(${scale}) rotate(${e*-14}deg)`;
+scatter(k,e);scatter(k+1,1-t);
+const far=Math.hypot(Math.max(x,v.width-x),Math.max(y,v.height-y));
+const rad=t===0?0:r.width/2*scale+e*far;
+b.style.clipPath=`circle(${rad}px at ${x}px ${y}px)`;
+inner(b).style.transform=`scale(${.6+.4*e}) rotate(${(1-e)*12}deg)`;
+rings.forEach((ring,j)=>{const d=2*rad+(j+1)*70*Math.sin(Math.PI*t);ring.style.display=t>0&&t<1?"block":"none";Object.assign(ring.style,{left:x+"px",top:y+"px",width:d+"px",height:d+"px",borderWidth:14-j*4+"px",borderColor:col(k+j+2)[0]})});
+document.getElementById("hint").style.opacity=z<.2?1:0}
+function loop(){const g=want();if(Math.abs(g-z)>.0004){z+=(g-z)*.12;draw()}requestAnimationFrame(loop)}
+if(!calm){z=want();draw();loop();addEventListener("resize",draw);document.fonts&&document.fonts.ready.then(draw);
+view.addEventListener("focusin",ev=>{view.scrollTop=0;const i=W.indexOf(ev.target.closest(".world"));scrollTo(0,run.offsetTop+i/(n-1)*(run.offsetHeight-innerHeight))})}
+</script></body></html>
