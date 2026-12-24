@@ -1,57 +1,76 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Saad · Full stop</title>
+<title>Muhammad Saad Bin Mumtaz · Full stack developer</title>
+<meta name="description" content="Full stack developer in Lahore. Projects, experience and open source work.">
+<link rel="canonical" href="https://saadbinmumtaz.dev/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saadbinmumtaz.dev/">
+<meta property="og:title" content="Muhammad Saad Bin Mumtaz · Full stack developer">
+<meta property="og:description" content="Node.js, PostgreSQL and React. Projects, experience and open source work.">
+<meta property="og:image" content="https://saadbinmumtaz.dev/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Portfolio of Muhammad Saad Bin Mumtaz, a full stack developer. Scrolling dives through the full stop at the end of each headline into the next chapter.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+:root{box-sizing:border-box;--f:1}
 *{box-sizing:border-box;margin:0}
-body{font:16px/1.65 Manrope,sans-serif;background:#111}
-#run{height:900vh}
-#view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.world{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--fg)}
-.in{width:100%;max-width:680px;will-change:transform}
-h1,h2{font:400 clamp(2.9rem,11vw,6.5rem)/1 Fraunces,Georgia,serif;letter-spacing:-.02em;margin-bottom:28px}
-.stop{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--next);margin-left:.06em}
-p{max-width:54ch;margin-bottom:12px}
+body{font:16px/1.6 Manrope,system-ui,sans-serif;background:#000}
+.world{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px));background:var(--bg,#000);color:var(--fg,#fff);overflow:hidden}
+.in{width:100%;max-width:680px;position:relative;font-size:calc(var(--f)*1rem)}
+h1,h2{font:400 calc(var(--f)*clamp(2.6rem,min(11vw,13vh),6.5rem))/1 Fraunces,Georgia,serif;letter-spacing:-.02em;margin-bottom:.35em}
+.stop{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--next,#fca311);margin-left:.06em}
+p{max-width:54ch;margin-bottom:.65em}
 a{color:inherit;font-weight:600}
-b{color:var(--hi)}
-.ch{display:inline-block;will-change:transform}
-.ghost{position:absolute;bottom:4%;left:0;white-space:nowrap;font:400 34vh/1 Fraunces,Georgia,serif;color:transparent;-webkit-text-stroke:1.5px var(--hi);opacity:.22;pointer-events:none}
-.world{overflow:hidden}
-.in{position:relative}
+b{color:var(--hi,#fca311)}
+.ch{display:inline-block}
+.ghost{position:absolute;bottom:2%;left:0;white-space:nowrap;font:400 24vh/1 Fraunces,Georgia,serif;color:transparent;-webkit-text-stroke:1.5px var(--hi);opacity:.18;pointer-events:none}
+.tier{display:flex;flex-wrap:wrap;gap:.4em;margin:.3em 0 1em}
+.tier span{border:1px solid;padding:.15em .7em;border-radius:2em}
+.core span{font:400 2em/1.3 Fraunces,Georgia,serif;background:var(--hi);color:var(--bg);border-color:var(--hi)}
+.daily span{font-size:1.15em;font-weight:600}
+.also{font-size:.85em;opacity:.75}
+.btn{display:inline-block;background:var(--hi);color:var(--bg);text-decoration:none;padding:.6em 1.3em;border-radius:2em;margin:0 .5em .5em 0}
+.shot{display:block;position:relative;width:min(100%,calc(var(--f)*44vh));aspect-ratio:5/3;margin:0 0 .8em;border:2px solid var(--fg);border-radius:8px;overflow:hidden;text-decoration:none;background:#fff;color:#000;font-size:.8em}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.paper{display:flex;flex-direction:column;justify-content:center;height:100%;padding:4%;text-align:center;font-family:Fraunces,Georgia,serif}
+.paper strong{font-size:2.1em;font-weight:400;border-block:3px double}
+.paper em{display:block;margin-top:.5em}
+.app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6em;height:100%;background:#14213d;color:#fff}
+.app i{width:3em;height:3em;border-radius:50%;background:#fca311;box-shadow:0 0 0 .7em #fca31144}
+.tag{display:inline-block;border:1px solid;border-radius:2em;padding:0 .8em;font-weight:600}
 .ring{position:absolute;border-radius:50%;border:solid;pointer-events:none;translate:-50% -50%;z-index:3;display:none}
-#hint{mix-blend-mode:difference;position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;color:#8a857c;font-size:.85rem;pointer-events:none}
-@media(max-height:700px){body{font-size:14px}h1,h2{font-size:2.7rem;margin-bottom:16px}}
-@media(prefers-reduced-motion:reduce){#run{height:auto}#view{position:static;height:auto}.world{position:static;min-height:80vh;clip-path:none!important;visibility:visible!important}#hint{display:none}}
+#hint{display:none;position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));text-align:center;color:#8a857c;font-size:.8rem;pointer-events:none;mix-blend-mode:difference}
+.dive #view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.dive .world{position:absolute;inset:0;min-height:0}
+.dive #hint{display:block}
 </style></head><body>
 <main id="run"><div id="view">
 <section class="world"><div class="in"><h1>Muhammad<br>Saad<span class="stop"></span></h1><p>Full stack developer in Lahore. I build products from the first screen to the deployed server.</p></div></section>
 <section class="world"><div class="in"><h2>About me<span class="stop"></span></h2><p>I study computer science at UET Lahore, with a 3.67 CGPA, and I learn best by building things people can use.</p><p>I’ve worked in a three-person engineering team, shipped my own products and had code merged into open source.</p></div></section>
-<section class="world"><div class="in"><h2>My craft<span class="stop"></span></h2><p><b>Interface.</b> React, Next.js, TypeScript, Tailwind CSS</p><p><b>Backend.</b> Node.js, Express, REST APIs, JWT</p><p><b>Data.</b> MongoDB, PostgreSQL, MySQL</p><p><b>Delivery.</b> Vercel, Railway, Postman, Git</p><p><b>Also.</b> Python, C, C++, C#, data structures, networks</p></div></section>
-<section class="world"><div class="in"><h2>Rozgar Sathi<span class="stop"></span></h2><p>Voice mock interviews, resume tailoring and job search in one app. I designed and built it solo for the Alibaba Cloud AI Hackathon 2026.</p><p><a href="https://rozgar-sathi-xi.vercel.app" target="_blank" rel="noopener">Visit Rozgar Sathi</a></p></div></section>
-<section class="world"><div class="in"><h2>Awaaz AI<span class="stop"></span></h2><p>Citizens speak a complaint in Urdu, Punjabi or English. It gets categorised, summarised and answered in their language.</p><p>React, Vite, GPT-4o-mini and the Web Speech API, built for a SOFTEC hackathon.</p></div></section>
+<section class="world"><div class="in"><h2>My craft<span class="stop"></span></h2><p>Where I’m strongest</p><div class="tier core"><span>Node.js</span><span>PostgreSQL</span></div><p>Build with regularly</p><div class="tier daily"><span>Express</span><span>REST APIs</span><span>Next.js</span><span>React</span><span>TypeScript</span><span>MongoDB</span></div><p class="also">Also used: JWT, Tailwind CSS, MySQL, Python, C, C++, C#, Vercel, Railway, Postman, Git</p></div></section>
+<section class="world"><div class="in"><h2>The Rozgar Times<span class="stop"></span></h2><a class="shot" href="https://rozgar-wrapped.netlify.app/" target="_blank" rel="noopener" aria-label="Open Rozgar Wrapped"><span class="paper"><strong>The Rozgar Times</strong><em>Your year in job hunt, wrapped</em></span><img src="rozgar-times.jpg" alt="Cover art: a folded newspaper titled The Rozgar Times" onerror="this.remove()"></a><p>Rozgar Wrapped 2026: speak your job-hunt year in Urdu or English and get a card deck you can share.</p><p><a class="btn" href="https://rozgar-wrapped.netlify.app/" target="_blank" rel="noopener">Read the paper</a></p></div></section>
+<section class="world"><div class="in"><h2>Rozgar Sathi<span class="stop"></span></h2><a class="shot" href="https://rozgar-sathi-xi.vercel.app" target="_blank" rel="noopener" aria-label="Open Rozgar Sathi"><span class="app"><i></i><b style="color:#fff">Voice mock interview</b></span><img src="rozgar-sathi.jpg" alt="Cover art: two chairs and a microphone" onerror="this.remove()"></a><p>Voice mock interviews, resume tailoring and job search in one app. I designed and built it solo for the Alibaba Cloud AI Hackathon 2026.</p><p><a href="https://rozgar-sathi-xi.vercel.app" target="_blank" rel="noopener">Visit Rozgar Sathi</a></p></div></section>
+<section class="world"><div class="in"><h2>Awaaz AI<span class="stop"></span></h2><p><span class="tag">Prototype · not deployed</span></p><p>Citizens speak a complaint in Urdu, Punjabi or English. It gets categorised, summarised and answered in their language.</p><p>React, Vite, GPT-4o-mini and the Web Speech API, built for a SOFTEC hackathon.</p></div></section>
 <section class="world"><div class="in"><h2>Experience<span class="stop"></span></h2><p><b>Backend Engineer (contract), Ustadex.</b> Aug to Nov 2026. PostgreSQL and Next.js APIs, KPI formula logic, testing and dashboard improvements.</p><p><b>Backend Developer Intern, Spikolabs.</b> REST APIs with Node.js, Express and MongoDB.</p></div></section>
-<section class="world"><div class="in"><h2>Open source<span class="stop"></span></h2><p>Five merged pull requests in five repositories.</p><p><b>OrbitOS.</b> Cut 4–6 duplicate auth requests to 1.</p><p><b>floe.</b> Made a blocked send audible to screen readers.</p><p><b>env-saaf.</b> Added opt-in grouped schemas.</p></div></section>
-<section class="world"><div class="in"><h2>Let’s talk<span class="stop"></span></h2><p>Open to internships, part-time, project-based and remote work.</p><p><a href="mailto:saadbm369@gmail.com">saadbm369@gmail.com</a></p><p><a href="https://github.com/saadBinMumtaz" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/muhammad-saad-bin-mumtaz-1386b239b/" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://rozgar-wrapped.netlify.app/" target="_blank" rel="noopener">The Rozgar Times</a></p></div></section>
+<section class="world"><div class="in"><h2>Open source<span class="stop"></span></h2><p>Five merged pull requests in five repositories.</p><p><b>OrbitOS.</b> Cut 4–6 duplicate auth requests to 1.</p><p><b>floe.</b> Made a blocked send audible to screen readers.</p><p><b>env-saaf.</b> Added opt-in grouped schemas.</p><p><b>testrium.</b> Wrote its first backend unit tests for tag normalisation.</p><p><b>escape-room.</b> Fixed repository language detection.</p></div></section>
+<section class="world"><div class="in"><h2>Let’s talk<span class="stop"></span></h2><p>Open to internships, part-time, project-based and remote work.</p><p><a class="btn" href="saadiCV.pdf" download>Download resume</a></p><p><a href="mailto:saad@saadbinmumtaz.dev">saad@saadbinmumtaz.dev</a></p><p><a href="https://github.com/saadBinMumtaz" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/muhammad-saad-bin-mumtaz-1386b239b/" target="_blank" rel="noopener">LinkedIn</a></p></div></section>
 </div></main>
 <div id="hint">Scroll to go deeper</div>
 <script>
 const run=document.getElementById("run"),view=document.getElementById("view"),W=[...document.querySelectorAll(".world")],n=W.length;
 // background, text, highlight
-const P=[["#000000","#ffffff","#fca311"],["#e5e5e5","#000000","#14213d"],["#14213d","#ffffff","#fca311"],["#fca311","#000000","#14213d"],["#ffffff","#14213d","#000000"],["#000000","#e5e5e5","#fca311"],["#14213d","#e5e5e5","#fca311"]];
+const P=[["#000000","#ffffff","#fca311"],["#e5e5e5","#000000","#14213d"],["#14213d","#ffffff","#fca311"],["#ffffff","#14213d","#000000"],["#fca311","#000000","#14213d"],["#14213d","#e5e5e5","#fca311"],["#e5e5e5","#000000","#14213d"],["#000000","#e5e5e5","#fca311"],["#fca311","#000000","#14213d"]];
 const col=i=>P[i%P.length];
-const G=["SAAD","ABOUT","CRAFT","SATHI","AWAAZ","WORK","MERGED","HELLO"];
+const G=["SAAD","ABOUT","CRAFT","TIMES","SATHI","AWAAZ","WORK","MERGED","HELLO"];
 const letters=W.map((w,i)=>{const h=w.querySelector("h1,h2");[...h.childNodes].forEach(node=>{if(node.nodeType!==3)return;const fr=document.createDocumentFragment();node.textContent.split(/(\s+)/).forEach(word=>{if(!word.trim()){fr.append(word);return}const s=document.createElement("span");s.style.whiteSpace="nowrap";[...word].forEach(c=>{const l=document.createElement("span");l.className="ch";l.textContent=c;s.append(l)});fr.append(s)});node.replaceWith(fr)});const g=document.createElement("div");g.className="ghost";g.textContent=G[i];g.setAttribute("aria-hidden","true");w.prepend(g);return [...w.querySelectorAll(".ch")]});
 const rings=[0,1,2].map(()=>{const d=document.createElement("div");d.className="ring";view.append(d);return d});
 const inner=w=>w.querySelector(".in");
 // spread letters: amount 0 is settled, 1 is fully scattered
-const scatter=(i,a)=>letters[i].forEach((l,j)=>{const s=Math.sin(j*7.3+i),c=Math.cos(j*4.1+i);l.style.transform=`translate(${s*a*180}px,${c*a*220}px) rotate(${s*a*200}deg)`});
+const scatter=(i,a)=>letters[i].forEach((l,j)=>{const s=Math.sin(j*7.3+i),c=Math.cos(j*4.1+i);l.style.transform=`translate(${s*a*Math.min(180,innerWidth*.3)}px,${c*a*220}px) rotate(${s*a*200}deg)`});
 W.forEach((w,i)=>{w.style.setProperty("--bg",col(i)[0]);w.style.setProperty("--fg",col(i)[1]);w.style.setProperty("--hi",col(i)[2]);w.style.setProperty("--next",i<n-1?col(i+1)[0]:col(2)[0])});
-const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let z=0;
-const want=()=>Math.max(0,Math.min(1,-run.getBoundingClientRect().top/(run.offsetHeight-innerHeight)))*(n-1);
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,root=document.documentElement;
+let z=0,on=false,busy=false;
+const want=()=>Math.max(0,Math.min(1,-run.getBoundingClientRect().top/(run.offsetHeight-view.clientHeight)))*(n-1);
 function draw(){
 const k=Math.min(Math.floor(z),n-2),f=z-k;
 // hold each chapter still for a while, then dive
@@ -69,7 +88,16 @@ b.style.clipPath=`circle(${rad}px at ${x}px ${y}px)`;
 inner(b).style.transform=`scale(${.6+.4*e}) rotate(${(1-e)*12}deg)`;
 rings.forEach((ring,j)=>{const d=2*rad+(j+1)*70*Math.sin(Math.PI*t);ring.style.display=t>0&&t<1?"block":"none";Object.assign(ring.style,{left:x+"px",top:y+"px",width:d+"px",height:d+"px",borderWidth:14-j*4+"px",borderColor:col(k+j+2)[0]})});
 document.getElementById("hint").style.opacity=z<.2?1:0}
-function loop(){const g=want();if(Math.abs(g-z)>.0004){z+=(g-z)*.12;draw()}requestAnimationFrame(loop)}
-if(!calm){z=want();draw();loop();addEventListener("resize",draw);document.fonts&&document.fonts.ready.then(draw);
-view.addEventListener("focusin",ev=>{view.scrollTop=0;const i=W.indexOf(ev.target.closest(".world"));scrollTo(0,run.offsetTop+i/(n-1)*(run.offsetHeight-innerHeight))})}
+// animate only while catching up with the scroll
+function loop(){if(!on){busy=false;return}const g=want();z+=(g-z)*.14;if(Math.abs(g-z)<.001)z=g;draw();if(z!==g)requestAnimationFrame(loop);else busy=false}
+function wake(){if(on&&!busy){busy=true;requestAnimationFrame(loop)}}
+function reset(){root.classList.remove("dive");run.style.height="";root.style.background="";rings.forEach(r=>r.style.display="none");W.forEach((w,i)=>{w.style.visibility="";w.style.clipPath="";w.style.removeProperty("--f");inner(w).style.transform="";w.querySelector(".ghost").style.transform="";scatter(i,0)})}
+// shrink each chapter to fit; if one still cannot fit, stay as a normal page
+function fit(){reset();on=false;if(calm)return;root.classList.add("dive");
+const ok=W.every(w=>{let f=1;const room=view.clientHeight-72;while(inner(w).offsetHeight>room&&f>.72){f-=.04;w.style.setProperty("--f",f)}return inner(w).offsetHeight<=room});
+if(!ok){reset();return}on=true;run.style.height=n*100+"svh";z=want();draw()}
+let size="";const refit=force=>{const k=innerWidth+"x"+Math.round(innerHeight/120);if(force||k!==size){size=k;fit()}else wake()};
+addEventListener("scroll",wake,{passive:true});addEventListener("resize",()=>refit());
+refit(true);document.fonts&&document.fonts.ready.then(()=>refit(true));
+view.addEventListener("focusin",ev=>{if(!on)return;view.scrollTop=0;const i=W.indexOf(ev.target.closest(".world"));scrollTo(0,run.offsetTop+i/(n-1)*(run.offsetHeight-view.clientHeight))});
 </script></body></html>
