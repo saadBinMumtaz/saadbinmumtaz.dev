@@ -40,7 +40,9 @@ b{color:var(--hi,#fca311)}
 .tag{display:inline-block;border:1px solid;border-radius:2em;padding:0 .8em;font-weight:600}
 .ring{position:absolute;border-radius:50%;border:solid;pointer-events:none;translate:-50% -50%;z-index:3;display:none}
 #hint{display:none;position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));text-align:center;color:#8a857c;font-size:.8rem;pointer-events:none;mix-blend-mode:difference}
-.dive #view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.dive #view{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+@supports(height:100lvh){.dive .world{padding-bottom:calc(40px + 100lvh - 100svh)}}
+html{overscroll-behavior-y:none}
 .dive .world{position:absolute;inset:0;min-height:0}
 .dive #hint{display:block}
 #menu{position:fixed;z-index:10;top:calc(10px + env(safe-area-inset-top,0px));right:12px;text-align:right}
@@ -75,39 +77,48 @@ const scatter=(i,a)=>letters[i].forEach((l,j)=>{const s=Math.sin(j*7.3+i),c=Math
 W.forEach((w,i)=>{w.style.setProperty("--bg",col(i)[0]);w.style.setProperty("--fg",col(i)[1]);w.style.setProperty("--hi",col(i)[2]);w.style.setProperty("--next",i<n-1?col(i+1)[0]:col(2)[0])});
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,root=document.documentElement;
 let z=0,on=false,busy=false;
-const want=()=>Math.max(0,Math.min(1,-run.getBoundingClientRect().top/(run.offsetHeight-view.clientHeight)))*(n-1);
+let D=[],STEP=1;
+const clamp=v=>Math.max(0,Math.min(1,v));
+const want=()=>{const g=clamp(-run.getBoundingClientRect().top/STEP/(n-1))*(n-1);return g>n-1.04?n-1:g};
+const goTo=i=>scrollTo(0,run.offsetTop+i*STEP);
+// read layout once, never while scrolling
+function measure(){W.forEach(w=>inner(w).style.transform="none");const v=view.getBoundingClientRect();
+D=W.map(w=>{const top=w.getBoundingClientRect(),r=w.querySelector(".stop").getBoundingClientRect(),o=inner(w).getBoundingClientRect();return{x:r.left+r.width/2-top.left,y:r.top+r.height/2-top.top,s:r.width/2,ox:r.left+r.width/2-o.left,oy:r.top+r.height/2-o.top,w:v.width,h:v.height}})}
 function draw(){
 const k=Math.min(Math.floor(z),n-2),f=z-k;
 // hold each chapter still for a while, then dive
 const t=Math.max(0,Math.min(1,(f-.35)/.65)),e=t*t*t;
-W.forEach((w,i)=>{w.style.visibility=i===k||i===k+1?"visible":"hidden";w.style.clipPath="none";inner(w).style.transform="none";w.querySelector(".ghost").style.transform=`translateX(${(i-z)*60}vw)`});
-const a=W[k],b=W[k+1],inA=inner(a),dot=a.querySelector(".stop");
-const v=view.getBoundingClientRect(),r=dot.getBoundingClientRect(),o=inA.getBoundingClientRect();
-const x=r.left+r.width/2-v.left,y=r.top+r.height/2-v.top;
-inA.style.transformOrigin=`${r.left+r.width/2-o.left}px ${r.top+r.height/2-o.top}px`;
-const scale=1+e*14;inA.style.transform=`scale(${scale}) rotate(${e*-14}deg)`;
+W.forEach((w,i)=>{const near=i===k||i===k+1;w.style.visibility=near?"visible":"hidden";if(near){w.style.clipPath="none";w.querySelector(".ghost").style.transform=`translateX(${(i-z)*60}vw)`}});
+const a=W[k],b=W[k+1],inA=inner(a),d0=D[k],x=d0.x,y=d0.y;
+inA.style.transformOrigin=`${d0.ox}px ${d0.oy}px`;
+const scale=1+e*(d0.w<700?9:14);inA.style.transform=`scale(${scale}) rotate(${e*-14}deg)`;
 scatter(k,e);scatter(k+1,1-t);
-const far=Math.hypot(Math.max(x,v.width-x),Math.max(y,v.height-y));
-const rad=t===0?0:r.width/2*scale+e*far;
-b.style.clipPath=`circle(${rad}px at ${x}px ${y}px)`;
-inner(b).style.transform=`scale(${.6+.4*e}) rotate(${(1-e)*12}deg)`;
+const far=Math.hypot(Math.max(x,d0.w-x),Math.max(y,d0.h-y));
+const rad=t===0?0:d0.s*scale+e*far;
+b.style.clipPath=t===1?"none":`circle(${rad}px at ${x}px ${y}px)`;
+inner(b).style.transform=t===1?"none":`scale(${.6+.4*e}) rotate(${(1-e)*12}deg)`;
 rings.forEach((ring,j)=>{const d=2*rad+(j+1)*70*Math.sin(Math.PI*t);ring.style.display=t>0&&t<1?"block":"none";Object.assign(ring.style,{left:x+"px",top:y+"px",width:d+"px",height:d+"px",borderWidth:14-j*4+"px",borderColor:col(k+j+2)[0]})});
 document.getElementById("hint").style.opacity=z<.2?1:0}
-// animate only while catching up with the scroll
-function loop(){if(!on){busy=false;return}const g=want();z+=(g-z)*.14;if(Math.abs(g-z)<.001)z=g;draw();if(z!==g)requestAnimationFrame(loop);else busy=false}
+// follow the scroll at the same speed on 60 Hz and 120 Hz screens
+let last=0;
+function loop(now){if(!on){busy=false;return}const g=want(),dt=Math.min(50,now-last||16);last=now;z+=(g-z)*(1-Math.exp(-dt/70));if(Math.abs(g-z)<.002)z=g;draw();if(z!==g)requestAnimationFrame(loop);else{busy=false;last=0}}
 function wake(){if(on&&!busy){busy=true;requestAnimationFrame(loop)}}
-function reset(){root.classList.remove("dive");run.style.height="";root.style.background="";rings.forEach(r=>r.style.display="none");W.forEach((w,i)=>{w.style.visibility="";w.style.clipPath="";w.style.removeProperty("--f");inner(w).style.transform="";w.querySelector(".ghost").style.transform="";scatter(i,0)})}
-// shrink each chapter to fit; if one still cannot fit, stay as a normal page
-function fit(){reset();on=false;if(calm)return;root.classList.add("dive");
-const ok=W.every(w=>{let f=1;const room=view.clientHeight-72;while(inner(w).offsetHeight>room&&f>.72){f-=.04;w.style.setProperty("--f",f)}return inner(w).offsetHeight<=room});
-if(!ok){reset();return}on=true;run.style.height=n*100+"svh";z=want();draw()}
-let size="";const refit=force=>{const k=innerWidth+"x"+Math.round(innerHeight/120);if(force||k!==size){size=k;fit()}else wake()};
-addEventListener("scroll",wake,{passive:true});addEventListener("resize",()=>refit());
-refit(true);document.fonts&&document.fonts.ready.then(()=>refit(true));
-view.addEventListener("focusin",ev=>{if(!on)return;view.scrollTop=0;const i=W.indexOf(ev.target.closest(".world"));scrollTo(0,run.offsetTop+i/(n-1)*(run.offsetHeight-view.clientHeight))});
+function reset(){root.classList.remove("dive");run.style.height="";rings.forEach(r=>r.style.display="none");W.forEach((w,i)=>{w.style.visibility="";w.style.clipPath="";inner(w).style.transform="";w.querySelector(".ghost").style.transform="";scatter(i,0)})}
+// shrink each chapter to fit. Runs on load and on rotation only, and keeps your place
+function fit(){const at=on?Math.round(want()):-1;if(calm)return;root.classList.add("dive");
+const probe=document.createElement("div");probe.style.cssText="position:fixed;visibility:hidden;height:100vh;height:100svh";document.body.append(probe);STEP=probe.offsetHeight;probe.remove();
+const ok=W.every(w=>{let f=1;w.style.removeProperty("--f");const room=STEP-72;while(inner(w).offsetHeight>room&&f>.6){f-=.04;w.style.setProperty("--f",f)}return inner(w).offsetHeight<=room});
+if(!ok){on=false;reset();if(at>0)W[at].scrollIntoView();return}
+on=true;run.style.height=(n-1)*STEP+view.offsetHeight+2+"px";measure();if(at>=0)goTo(at);z=want();draw()}
+let width=innerWidth;
+addEventListener("scroll",wake,{passive:true});
+// the address bar changes only the height, so ignore that
+addEventListener("resize",()=>{if(innerWidth!==width){width=innerWidth;fit()}else wake()});
+fit();document.fonts&&document.fonts.ready.then(fit);
+view.addEventListener("focusin",ev=>{if(!on||!ev.target.matches(":focus-visible"))return;view.scrollTop=0;goTo(W.indexOf(ev.target.closest(".world")))});
 const list=document.getElementById("list"),open_=document.getElementById("open");
 const show=v=>{list.hidden=!v;open_.setAttribute("aria-expanded",v)};
 open_.onclick=()=>show(list.hidden);
-["Start","About me","Skills","Rozgar Times","Rozgar Sathi","Awaaz AI","Experience","Open source","Contact"].forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{show(false);if(on){scrollTo(0,run.offsetTop+i/(n-1)*(run.offsetHeight-view.clientHeight));z=i;draw()}else W[i].scrollIntoView()};list.append(b)});
+["Start","About me","Skills","Rozgar Times","Rozgar Sathi","Awaaz AI","Experience","Open source","Contact"].forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{show(false);if(on){goTo(i);z=i;draw()}else W[i].scrollIntoView()};list.append(b)});
 addEventListener("keydown",e=>{if(e.key==="Escape")show(false)});
 </script></body></html>
